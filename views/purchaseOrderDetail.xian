@@ -7,11 +7,11 @@
 </section>
 <section class="detail-grid">
   <div class="panel">
-    <div class="panel-heading"><div><h2>Order items</h2><p>Recorded quantities are added to product stock.</p></div><span class="status">{{order.status}}</span></div>
+    <div class="panel-heading"><div><h2>Order items</h2><p>Recorded quantities are added to product stock.</p></div><span class="status status-{{statusClass order.status}}">{{order.status}}</span></div>
     <div class="table-wrap"><table><thead><tr><th>Product</th><th>Ordered</th><th>Received</th><th>Unit price</th><th>Line total</th></tr></thead><tbody>
-      {{#each order.items}}<tr><td><strong>{{Product.name}}</strong><small class="table-sub">{{Product.sku}}</small></td><td>{{quantity}} {{Product.unit}}</td><td>{{receivedQuantity}} / {{quantity}}</td><td>${{unitPrice}}</td><td>${{lineTotal quantity unitPrice}}</td></tr>{{/each}}
+      {{#each order.items}}<tr><td><strong>{{Product.name}}</strong><small class="table-sub">{{Product.sku}}</small></td><td>{{quantity}} {{Product.unit}}</td><td>{{receivedQuantity}} / {{quantity}}</td><td>₱{{unitPrice}}</td><td>₱{{lineTotal quantity unitPrice}}</td></tr>{{/each}}
     </tbody></table></div>
-    <div class="order-summary"><span>Order total</span><strong>${{order.totalAmount}}</strong></div>
+    <div class="order-summary"><span>Order total</span><strong>₱{{order.totalAmount}}</strong></div>
   </div>
   <aside class="panel workflow-panel">
     <p class="eyebrow">ORDER WORKFLOW</p><h2>{{order.status}}</h2>

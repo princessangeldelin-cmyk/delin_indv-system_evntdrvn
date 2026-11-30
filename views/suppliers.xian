@@ -2,15 +2,39 @@
 <body>
 {{> appShell}}
 <section class="page-heading">
-  <div><p class="eyebrow">DIRECTORY</p><h1>Suppliers</h1><p>Keep supplier contact details ready for purchasing.</p></div>
+  <div><p class="eyebrow">DIRECTORY</p><h1>Suppliers</h1><p>Manage supplier contact details and organization information.</p></div>
   <a class="button button-primary" href="/suppliers/new">＋ Add supplier</a>
 </section>
 <section class="panel">
-  <div class="panel-heading"><div><h2>All suppliers</h2><p>{{suppliers.length}} supplier records</p></div><input class="search-input" type="search" placeholder="Search suppliers..." data-search="#supplier-table"></div>
+  <div class="panel-heading"><div><h2>All suppliers</h2><p>{{supplierCount}} supplier records</p></div><input class="search-input" type="search" placeholder="Search this page..." data-search="#supplier-table"></div>
   {{#if suppliers.length}}
-  <div class="table-wrap"><table id="supplier-table"><thead><tr><th>Supplier</th><th>Contact person</th><th>Email</th><th>Phone</th><th>Products</th><th>Actions</th></tr></thead><tbody>
-    {{#each suppliers}}<tr data-row><td><strong>{{name}}</strong><small class="table-sub">{{address}}</small></td><td>{{#if contactName}}{{contactName}}{{else}}—{{/if}}</td><td>{{#if email}}{{email}}{{else}}—{{/if}}</td><td>{{#if phone}}{{phone}}{{else}}—{{/if}}</td><td>{{Products.length}}</td><td><div class="table-actions"><a class="button button-small button-secondary" href="/suppliers/{{id}}/edit">Edit</a><form method="POST" action="/suppliers/{{id}}/delete" onsubmit="return confirm('Delete this supplier?')"><button class="button button-small button-danger" type="submit">Delete</button></form></div></td></tr>{{/each}}
+  <div class="table-wrap"><table id="supplier-table"><thead><tr><th>Supplier</th><th>Contact person</th><th>Email</th><th>Phone</th><th>Address</th><th>Actions</th></tr></thead><tbody>
+    {{#each suppliers}}<tr data-row><td><strong>{{name}}</strong></td><td>{{#if contactName}}{{contactName}}{{else}}—{{/if}}</td><td>{{#if email}}{{email}}{{else}}—{{/if}}</td><td>{{#if phone}}{{phone}}{{else}}—{{/if}}</td><td>{{#if address}}{{address}}{{else}}—{{/if}}</td><td><div class="table-actions"><button class="button button-small button-update" type="button" data-edit-dialog="supplier-edit-dialog" data-edit-action="/suppliers/{{id}}" data-edit-name="{{name}}" data-edit-contact-name="{{contactName}}" data-edit-email="{{email}}" data-edit-phone="{{phone}}" data-edit-address="{{address}}">Update</button>{{#if (eq ../currentUser.role 'Administrator')}}<form class="delete-form" method="POST" action="/suppliers/{{id}}/delete" data-delete-item="{{name}}" onsubmit="return confirm('Delete this supplier?')"><button class="button button-small button-danger" type="submit">Delete</button></form>{{/if}}</div></td></tr>{{/each}}
   </tbody></table></div>
-  {{else}}<div class="empty-state"><span>♧</span><strong>No suppliers added</strong><p>Add your first supplier to start creating purchase orders.</p><a class="button button-primary" href="/suppliers/new">Add supplier</a></div>{{/if}}
+  <nav class="pagination" aria-label="Supplier pages">
+    {{#if pagination.hasPrevious}}<a href="{{pagination.previousUrl}}" aria-label="Previous page">← Previous</a>{{/if}}
+    {{#each pagination.pages}}<a href="{{url}}" class="{{#if current}}current{{/if}}" aria-current="{{#if current}}page{{/if}}">{{number}}</a>{{/each}}
+    {{#if pagination.hasNext}}<a href="{{pagination.nextUrl}}" aria-label="Next page">Next →</a>{{/if}}
+    <span>Page {{pagination.page}} of {{pagination.totalPages}}</span>
+  </nav>
+  {{else}}<div class="empty-state"><span>♧</span><strong>No suppliers added</strong><p>Add your first supplier to start your directory.</p><a class="button button-primary" href="/suppliers/new">Add supplier</a></div>{{/if}}
+  {{#if suppliers.length}}
+  <dialog class="edit-dialog" id="supplier-edit-dialog" aria-labelledby="supplier-edit-title">
+    <div class="edit-dialog-content">
+      <div class="edit-dialog-heading">
+        <div><p class="eyebrow">SUPPLIER DIRECTORY</p><h2 id="supplier-edit-title">Update supplier</h2><p>Edit the supplier details and save your changes.</p></div>
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Close">×</button>
+      </div>
+      <form class="form-grid" method="POST">
+        <label class="span-2">Supplier name<input name="name" maxlength="160" required></label>
+        <label>Contact person<input name="contactName" maxlength="120"></label>
+        <label>Email address<input type="email" name="email" maxlength="190"></label>
+        <label>Phone<input name="phone" maxlength="40"></label>
+        <label class="span-2">Address<input name="address" maxlength="255"></label>
+        <div class="form-actions span-2"><button class="button button-secondary" type="button" data-close-dialog>Cancel</button><button class="button button-update" type="submit">Update supplier</button></div>
+      </form>
+    </div>
+  </dialog>
+  {{/if}}
 </section>
 {{> appEnd}}

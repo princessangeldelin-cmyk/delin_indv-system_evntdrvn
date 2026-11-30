@@ -9,8 +9,28 @@
   <div class="panel-heading"><div><h2>Product catalog</h2><p>{{products.length}} products · low stock is flagged automatically</p></div><input class="search-input" type="search" placeholder="Search products..." data-search="#product-table"></div>
   {{#if products.length}}
   <div class="table-wrap"><table id="product-table"><thead><tr><th>Product</th><th>Supplier</th><th>Unit price</th><th>Current stock</th><th>Minimum</th><th>Status</th><th>Actions</th></tr></thead><tbody>
-    {{#each products}}<tr data-row><td><strong>{{name}}</strong><small class="table-sub">{{#if sku}}{{sku}}{{else}}No SKU{{/if}} · {{unit}}</small></td><td>{{#if Supplier}}{{Supplier.name}}{{else}}Any supplier{{/if}}</td><td>${{unitPrice}}</td><td>{{stockQuantity}}</td><td>{{minimumStock}}</td><td>{{#if (lt stockQuantity minimumStock)}}<span class="stock-low">Low stock</span>{{else}}<span class="stock-ok">In stock</span>{{/if}}</td><td><div class="table-actions"><a class="button button-small button-secondary" href="/products/{{id}}/edit">Edit</a><form method="POST" action="/products/{{id}}/delete" onsubmit="return confirm('Delete this product?')"><button class="button button-small button-danger" type="submit">Delete</button></form></div></td></tr>{{/each}}
+    {{#each products}}<tr data-row><td><strong>{{name}}</strong><small class="table-sub">{{#if sku}}{{sku}}{{else}}No SKU{{/if}} · {{unit}}</small></td><td>{{#if Supplier}}{{Supplier.name}}{{else}}Any supplier{{/if}}</td><td>₱{{unitPrice}}</td><td>{{stockQuantity}}</td><td>{{minimumStock}}</td><td>{{#if (lt stockQuantity minimumStock)}}<span class="stock-low">Low stock</span>{{else}}<span class="stock-ok">In stock</span>{{/if}}</td><td><div class="table-actions"><button class="button button-small button-update" type="button" data-edit-dialog="product-edit-dialog" data-edit-action="/products/{{id}}" data-edit-name="{{name}}" data-edit-sku="{{sku}}" data-edit-supplier-id="{{supplierId}}" data-edit-unit="{{unit}}" data-edit-unit-price="{{unitPrice}}" data-edit-stock-quantity="{{stockQuantity}}" data-edit-minimum-stock="{{minimumStock}}">Update</button>{{#if (eq ../currentUser.role 'Administrator')}}<form class="delete-form" method="POST" action="/products/{{id}}/delete" data-delete-item="{{name}}" onsubmit="return confirm('Delete this product?')"><button class="button button-small button-danger" type="submit">Delete</button></form>{{/if}}</div></td></tr>{{/each}}
   </tbody></table></div>
   {{else}}<div class="empty-state"><span>□</span><strong>No products yet</strong><p>Add products with current and minimum stock to begin monitoring inventory.</p><a class="button button-primary" href="/products/new">Add product</a></div>{{/if}}
+  {{#if products.length}}
+  <dialog class="edit-dialog" id="product-edit-dialog" aria-labelledby="product-edit-title">
+    <div class="edit-dialog-content">
+      <div class="edit-dialog-heading">
+        <div><p class="eyebrow">PRODUCT CATALOG</p><h2 id="product-edit-title">Update product</h2><p>Edit the product details and save your changes.</p></div>
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Close">×</button>
+      </div>
+      <form class="form-grid" method="POST">
+        <label class="span-2">Product name<input name="name" maxlength="160" required></label>
+        <label>SKU <span class="field-help">Optional, must be unique</span><input name="sku" maxlength="80"></label>
+        <label>Supplier <select name="supplierId"><option value="">Any supplier</option>{{#each suppliers}}<option value="{{id}}">{{name}}</option>{{/each}}</select></label>
+        <label>Unit<input name="unit" maxlength="40" required></label>
+        <label>Purchase unit price<input type="number" name="unitPrice" min="0" step="0.01" required></label>
+        <label>Current stock<input type="number" name="stockQuantity" min="0" step="1" required></label>
+        <label>Minimum stock<input type="number" name="minimumStock" min="0" step="1" required></label>
+        <div class="form-actions span-2"><button class="button button-secondary" type="button" data-close-dialog>Cancel</button><button class="button button-update" type="submit">Update product</button></div>
+      </form>
+    </div>
+  </dialog>
+  {{/if}}
 </section>
 {{> appEnd}}

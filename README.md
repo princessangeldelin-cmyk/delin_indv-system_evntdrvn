@@ -1,6 +1,6 @@
 # SupplyLink
 
-SupplyLink is a small XianFire (Express) application for supplier records, product stock, purchase orders, and delivery receiving. It uses Xian `.xian` views, Tailwind utility classes, Sequelize, and MySQL.
+SupplyLink is a small XianFire (Express) application for managing supplier records and reviewing supplier reports. It uses Xian `.xian` views, Sequelize, and MySQL.
 
 ## Requirements
 
@@ -42,18 +42,28 @@ SupplyLink is a small XianFire (Express) application for supplier records, produ
 
 5. Open `http://localhost:3000`. On the first visit, register the initial Administrator account. After setup, registration is disabled. The Administrator can create Staff accounts from **User accounts**.
 
+## Explore with demo data
+
+After running the migration, seed sample supplier, user, product, and purchase-order records:
+
+```powershell
+$env:DEMO_PASSWORD = "choose-a-demo-password"
+npm run seed
+```
+
+The demo password must be at least 8 characters. The seed can be run again without duplicating its demo records; it does not change existing records or accounts. Sign in with `admin.demo@supplylink.local` or `staff.demo@supplylink.local` and the `DEMO_PASSWORD` value used when their accounts were first created. These are local demonstration accounts, not production credentials.
+
+The sample data includes 8 suppliers, 20 products, and up to 17 purchase records in several workflow states. Supplier reports use the historical purchasing records to summarize activity and spending; product and purchase-order management screens are not part of the application workflow.
+
 ## Workflow
 
-- Add suppliers, then add products with a current stock, minimum stock, optional supplier, and purchase unit price.
-- Products at or below their minimum stock are automatically shown on the dashboard.
-- Create a purchase order with a supplier, products, and quantities. It starts as **Pending approval**.
-- An Administrator approves the order. Staff or Administrators can record deliveries against approved orders.
-- Receiving a quantity updates both the order's received quantity and the product's current stock in one database transaction. Partial deliveries remain open until all ordered units are received.
-- Use **Reports** to summarize purchasing totals, supplier spend, approval status, and fully received orders by date range. Download the report as CSV, Word, or PDF; purchase-order lists can also be filtered by status.
+- Add and maintain suppliers, including their contact details and address.
+- Use **Reports** to review purchasing activity and supplier spending by date range. Download the report as CSV, Word, or PDF.
+- Supplier and report tables are paginated for easier browsing.
 
-The database contains only `users`, `suppliers`, `products`, `purchase_orders`, and `order_items`. Product-to-supplier assignment is stored on the product; received quantities are stored on order items. Sales, payments, external inventory integrations, and discrepancy history are outside this simple implementation.
+The database contains `users`, `suppliers`, `products`, `purchase_orders`, and `order_items`; product and purchase-order records remain available as historical data for supplier reports. Sales, payments, external inventory integrations, and discrepancy history are outside this simple implementation.
 
 ## Roles
 
-- **Administrator**: all purchasing and inventory screens, user account management, and purchase order approval.
-- **Staff**: supplier and product CRUD, purchase order creation, and delivery receiving.
+- **Administrator**: supplier management, user account management, and supplier reports.
+- **Staff**: supplier creation and updates, and supplier reports. Staff cannot delete suppliers.

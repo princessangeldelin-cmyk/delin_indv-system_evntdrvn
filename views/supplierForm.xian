@@ -2,7 +2,7 @@
 <body>
 {{> appShell}}
 <section class="page-heading">
-  <div><p class="eyebrow">SUPPLIER DIRECTORY</p><h1>{{title}}</h1><p>Supplier details are used when preparing purchase orders.</p></div>
+  <div><p class="eyebrow">SUPPLIER DIRECTORY</p><h1>{{title}}</h1><p>Keep supplier contact and organization details accurate.</p></div>
   <a class="button button-secondary" href="/suppliers">← Back to suppliers</a>
 </section>
 <section class="panel form-panel">
@@ -12,7 +12,7 @@
     <label>Email address<input type="email" name="email" value="{{supplier.email}}" maxlength="190"></label>
     <label>Phone<input name="phone" value="{{supplier.phone}}" maxlength="40"></label>
     <label class="span-2">Address<input name="address" value="{{supplier.address}}" maxlength="255"></label>
-    <div class="form-actions span-2"><a class="button button-secondary" href="/suppliers">Cancel</a><button class="button button-primary" type="submit">{{#if supplier.id}}Save changes{{else}}Add supplier{{/if}}</button></div>
+    <div class="form-actions span-2"><a class="button button-secondary" href="/suppliers">Cancel</a><button class="button {{#if supplier.id}}button-update{{else}}button-primary{{/if}}" type="submit">{{#if supplier.id}}Update supplier{{else}}Add supplier{{/if}}</button></div>
   </form>
 </section>
 {{> appEnd}}

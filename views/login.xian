@@ -1,8 +1,8 @@
 {{> head}}
 <body class="auth-page">
   <main class="auth-card">
-    <a class="brand auth-brand" href="/"><span class="brand-mark">SL</span><span><strong>SupplyLink</strong><small>Purchasing &amp; stock management</small></span></a>
-    <div class="auth-intro"><p class="eyebrow">WELCOME BACK</p><h1>Sign in to SupplyLink</h1><p>Manage suppliers, purchase orders, and stock in one place.</p></div>
+    <a class="brand auth-brand" href="/"><span class="brand-mark">SL</span><span><strong>SupplyLink</strong><small>Supplier management</small></span></a>
+    <div class="auth-intro"><p class="eyebrow">WELCOME BACK</p><h1>Sign in to SupplyLink</h1><p>Manage supplier information and review supplier reports.</p></div>
     {{> alerts}}
     <form class="form-stack" method="POST" action="/login">
       <label>Email address<input type="email" name="email" autocomplete="username" required></label>

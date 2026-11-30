@@ -1,8 +1,8 @@
 {{> head}}
 <body class="auth-page">
   <main class="auth-card">
-    <a class="brand auth-brand" href="/"><span class="brand-mark">SL</span><span><strong>SupplyLink</strong><small>Purchasing &amp; stock management</small></span></a>
-    <div class="auth-intro"><p class="eyebrow">INITIAL SETUP</p><h1>Create administrator</h1><p>This one-time account manages staff access and approves purchase orders.</p></div>
+    <a class="brand auth-brand" href="/"><span class="brand-mark">SL</span><span><strong>SupplyLink</strong><small>Supplier management</small></span></a>
+    <div class="auth-intro"><p class="eyebrow">INITIAL SETUP</p><h1>Create administrator</h1><p>This one-time account manages the supplier directory and staff access.</p></div>
     {{> alerts}}
     <form class="form-stack" method="POST" action="/register">
       <label>Full name<input type="text" name="name" autocomplete="name" required></label>

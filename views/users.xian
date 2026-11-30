@@ -8,11 +8,11 @@
   <div class="panel">
     <div class="panel-heading"><div><h2>Team members</h2><p>{{users.length}} accounts</p></div></div>
     <div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Added</th><th></th></tr></thead><tbody>
-      {{#each users}}<tr><td><strong>{{name}}</strong></td><td>{{email}}</td><td><span class="role-badge">{{role}}</span></td><td>{{createdAt}}</td><td>{{#if (eq role 'Staff')}}<form method="POST" action="/users/{{id}}/delete" onsubmit="return confirm('Delete this staff account?')"><button class="button button-small button-danger" type="submit">Delete</button></form>{{/if}}</td></tr>{{/each}}
+      {{#each users}}<tr><td><strong>{{name}}</strong></td><td>{{email}}</td><td><span class="role-badge">{{role}}</span></td><td>{{createdAt}}</td><td>{{#if (eq role 'Staff')}}<form class="delete-form" method="POST" action="/users/{{id}}/delete" data-delete-item="{{name}}" onsubmit="return confirm('Delete this staff account?')"><button class="button button-small button-danger" type="submit">Delete</button></form>{{/if}}</td></tr>{{/each}}
     </tbody></table></div>
   </div>
   <div class="panel form-panel">
-    <div class="panel-heading"><div><h2>Add staff account</h2><p>Staff can manage suppliers, products, and orders.</p></div></div>
+    <div class="panel-heading"><div><h2>Add staff account</h2><p>Staff can manage supplier records and review reports.</p></div></div>
     <form class="form-stack" method="POST" action="/users">
       <label>Full name<input name="name" maxlength="120" required></label>
       <label>Email address<input type="email" name="email" maxlength="190" required></label>

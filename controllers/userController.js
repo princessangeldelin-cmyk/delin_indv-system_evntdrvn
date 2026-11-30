@@ -44,7 +44,7 @@ export const deleteUser = async (req, res, next) => {
     res.redirect("/users");
   } catch (error) {
     if (error.name === "SequelizeForeignKeyConstraintError") {
-      req.flash("error_msg", "This user created a purchase order and cannot be deleted.");
+      req.flash("error_msg", "This user is linked to existing records and cannot be deleted.");
       return res.redirect("/users");
     }
     next(error);

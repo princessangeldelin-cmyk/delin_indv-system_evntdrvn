@@ -1,7 +1,18 @@
     </main>
-    <footer class="app-footer">SupplyLink · Supplier, purchasing, and replenishment management</footer>
+    <footer class="app-footer">SupplyLink · Supplier management and reporting</footer>
   </div>
 </div>
+<dialog class="confirm-dialog" id="delete-confirmation" aria-labelledby="delete-confirmation-title" aria-describedby="delete-confirmation-message">
+  <div class="confirm-dialog-content">
+    <span class="confirm-dialog-icon" aria-hidden="true">!</span>
+    <h2 id="delete-confirmation-title">Confirm deletion</h2>
+    <p id="delete-confirmation-message"></p>
+    <div class="confirm-dialog-actions">
+      <button class="button button-secondary" type="button" onclick="document.getElementById('delete-confirmation').close()">Cancel</button>
+      <button class="button button-danger" id="confirm-delete" type="button">Delete</button>
+    </div>
+  </div>
+</dialog>
 <script>
   document.querySelectorAll("[data-search]").forEach((input) => {
     input.addEventListener("input", () => {
@@ -13,5 +24,67 @@
       });
     });
   });
+
+  document.querySelectorAll("[data-edit-dialog]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const dialog = document.getElementById(button.dataset.editDialog);
+      const form = dialog.querySelector("form");
+      form.action = button.dataset.editAction;
+      const fields = {
+        name: button.dataset.editName,
+        sku: button.dataset.editSku,
+        supplierId: button.dataset.editSupplierId,
+        unit: button.dataset.editUnit,
+        unitPrice: button.dataset.editUnitPrice,
+        stockQuantity: button.dataset.editStockQuantity,
+        minimumStock: button.dataset.editMinimumStock,
+        contactName: button.dataset.editContactName,
+        email: button.dataset.editEmail,
+        phone: button.dataset.editPhone,
+        address: button.dataset.editAddress
+      };
+      for (const [name, value] of Object.entries(fields)) {
+        const field = form.elements.namedItem(name);
+        if (field) field.value = value || "";
+      }
+      dialog.showModal();
+    });
+  });
+  document.querySelectorAll("[data-close-dialog]").forEach((button) => {
+    button.addEventListener("click", () => button.closest("dialog").close());
+  });
+
+  const deleteDialog = document.getElementById("delete-confirmation");
+  if (deleteDialog) {
+    let pendingDeleteForm;
+    const deleteMessage = document.getElementById("delete-confirmation-message");
+    const confirmDelete = document.getElementById("confirm-delete");
+
+    document.querySelectorAll(".delete-form").forEach((form) => {
+      form.removeAttribute("onsubmit");
+      form.addEventListener("submit", (event) => {
+        if (form.dataset.confirmed === "true") {
+          delete form.dataset.confirmed;
+          return;
+        }
+        event.preventDefault();
+        pendingDeleteForm = form;
+        deleteMessage.textContent = `Are you sure you want to delete "${form.dataset.deleteItem}"? This action cannot be undone.`;
+        deleteDialog.showModal();
+      });
+    });
+
+    deleteDialog.addEventListener("close", () => {
+      pendingDeleteForm = undefined;
+    });
+    confirmDelete.addEventListener("click", () => {
+      if (!pendingDeleteForm) return;
+      const form = pendingDeleteForm;
+      pendingDeleteForm = undefined;
+      form.dataset.confirmed = "true";
+      deleteDialog.close();
+      form.requestSubmit();
+    });
+  }
 </script>
 {{> footer}}

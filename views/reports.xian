@@ -2,8 +2,8 @@
 <body>
 {{> appShell}}
 <section class="page-heading">
-  <div><p class="eyebrow">PURCHASING INSIGHTS</p><h1>Reports</h1><p>Review purchase order activity and supplier spending for a selected period.</p></div>
-  <div class="report-actions"><a class="button button-secondary" href="/reports/purchase-orders.csv?from={{from}}&amp;to={{to}}">Download CSV</a><a class="button button-secondary" href="/reports/purchase-orders.docx?from={{from}}&amp;to={{to}}">Download Word</a><a class="button button-secondary" href="/reports/purchase-orders.pdf?from={{from}}&amp;to={{to}}">Download PDF</a><button class="button button-primary" type="button" onclick="window.print()">Print report</button></div>
+  <div><p class="eyebrow">SUPPLIER INSIGHTS</p><h1>Supplier reports</h1><p>Review supplier activity and spending for a selected period.</p></div>
+  <div class="report-actions"><a class="button button-secondary" href="/reports/suppliers.csv?from={{from}}&amp;to={{to}}">Download CSV</a><a class="button button-secondary" href="/reports/suppliers.docx?from={{from}}&amp;to={{to}}">Download Word</a><a class="button button-secondary" href="/reports/suppliers.pdf?from={{from}}&amp;to={{to}}">Download PDF</a><button class="button button-primary" type="button" onclick="window.print()">Print report</button></div>
 </section>
 <section class="panel report-filter">
   <form method="GET" action="/reports" class="date-filter">
@@ -13,29 +13,35 @@
   </form>
 </section>
 <section class="stat-grid report-stat-grid">
-  <div class="stat-card"><span class="stat-icon icon-blue">⇄</span><span class="stat-label">Orders in period</span><strong>{{summary.orderCount}}</strong><small>Created in the selected dates</small></div>
-  <div class="stat-card"><span class="stat-icon icon-green">$</span><span class="stat-label">Purchasing total</span><strong>${{summary.spend}}</strong><small>Total value of orders created</small></div>
-  <div class="stat-card"><span class="stat-icon icon-orange">⌛</span><span class="stat-label">Pending approval</span><strong>{{summary.pendingCount}}</strong><small>Orders not approved yet</small></div>
-  <div class="stat-card"><span class="stat-icon icon-violet">✓</span><span class="stat-label">Received orders</span><strong>{{summary.receivedCount}}</strong><small>Fully received orders</small></div>
+  <div class="stat-card"><span class="stat-icon icon-blue">⇄</span><span class="stat-label">Supplier transactions</span><strong>{{summary.orderCount}}</strong><small>Recorded in the selected dates</small></div>
+  <div class="stat-card"><span class="stat-icon icon-green">₱</span><span class="stat-label">Purchasing total</span><strong>₱{{summary.spendFormatted}}</strong><small>Total value of orders created</small></div>
+  <div class="stat-card"><span class="stat-icon icon-orange">⌛</span><span class="stat-label">Pending approval</span><strong>{{summary.pendingCount}}</strong><small>Transactions awaiting approval</small></div>
+  <div class="stat-card"><span class="stat-icon icon-violet">✓</span><span class="stat-label">Fully received</span><strong>{{summary.receivedCount}}</strong><small>Completed supplier receipts</small></div>
 </section>
 <section class="reports-grid">
   <div class="panel">
-    <div class="panel-heading"><div><h2>Spend by supplier</h2><p>Purchase order totals during the selected period</p></div></div>
+    <div class="panel-heading"><div><h2>Spend by supplier</h2><p>Recorded supplier totals during the selected period</p></div></div>
     {{#if suppliers.length}}
-    <div class="supplier-report-list">{{#each suppliers}}<div class="supplier-report-row"><div class="supplier-report-meta"><strong>{{name}}</strong><span>{{orderCount}} orders · ${{spend}}</span></div><div class="supplier-bar-track"><span style="width: {{sharePercent}}%"></span></div></div>{{/each}}</div>
-    {{else}}<div class="empty-state"><span>▤</span><strong>No purchasing activity</strong><p>No purchase orders were created during these dates.</p></div>{{/if}}
+    <div class="supplier-report-list">{{#each suppliers}}<div class="supplier-report-row"><div class="supplier-report-meta"><strong>{{name}}</strong><span>{{orderCount}} records · ₱{{spendFormatted}}</span></div><div class="supplier-bar-track"><span style="width: {{sharePercent}}%"></span></div></div>{{/each}}</div>
+    {{else}}<div class="empty-state"><span>▤</span><strong>No supplier activity</strong><p>No purchasing records were created during these dates.</p></div>{{/if}}
   </div>
   <div class="panel">
-    <div class="panel-heading"><div><h2>How to read this report</h2><p>Simple purchasing summaries</p></div></div>
-    <div class="report-help"><p><strong>Purchasing total</strong> sums the full value of purchase orders created in the date range.</p><p><strong>Spend by supplier</strong> groups that same order value by supplier.</p><p><strong>Received orders</strong> counts orders that have been fully received.</p><p>Download the report as CSV, Word, or PDF.</p></div>
+    <div class="panel-heading"><div><h2>About this report</h2><p>Supplier purchasing summaries</p></div></div>
+    <div class="report-help"><p><strong>Purchasing total</strong> sums supplier purchase records created in the date range.</p><p><strong>Spend by supplier</strong> groups recorded purchasing value by supplier.</p><p><strong>Received orders</strong> counts records marked as fully received.</p><p>Download or print the report as needed.</p></div>
   </div>
 </section>
 <section class="panel report-orders">
-  <div class="panel-heading"><div><h2>Purchase orders in period</h2><p>{{summary.orderCount}} orders · {{from}} to {{to}}</p></div><input class="search-input" type="search" placeholder="Search orders..." data-search="#report-orders-table"></div>
+  <div class="panel-heading"><div><h2>Supplier activity</h2><p>{{summary.orderCount}} records · {{from}} to {{to}}</p></div><input class="search-input" type="search" placeholder="Search this page..." data-search="#report-orders-table"></div>
   {{#if orders.length}}
-  <div class="table-wrap"><table id="report-orders-table"><thead><tr><th>Order</th><th>Date</th><th>Supplier</th><th>Status</th><th>Total</th><th></th></tr></thead><tbody>
-    {{#each orders}}<tr data-row><td><strong>{{orderNumber}}</strong></td><td>{{dateOnly createdAt}}</td><td>{{Supplier.name}}</td><td><span class="status">{{status}}</span></td><td>${{totalAmount}}</td><td><a class="button button-small button-secondary" href="/purchase-orders/{{id}}">View</a></td></tr>{{/each}}
+  <div class="table-wrap"><table id="report-orders-table"><thead><tr><th>Reference</th><th>Date</th><th>Supplier</th><th>Status</th><th>Total</th></tr></thead><tbody>
+    {{#each orders}}<tr data-row><td><strong>{{orderNumber}}</strong></td><td>{{dateOnly createdAt}}</td><td>{{Supplier.name}}</td><td><span class="status status-{{statusClass status}}">{{status}}</span></td><td>₱{{displayTotal}}</td></tr>{{/each}}
   </tbody></table></div>
-  {{else}}<div class="empty-state"><span>⇄</span><strong>No orders in this period</strong><p>Try a wider date range.</p></div>{{/if}}
+  <nav class="pagination" aria-label="Report pages">
+    {{#if pagination.hasPrevious}}<a href="{{pagination.previousUrl}}" aria-label="Previous page">← Previous</a>{{/if}}
+    {{#each pagination.pages}}<a href="{{url}}" class="{{#if current}}current{{/if}}" aria-current="{{#if current}}page{{/if}}">{{number}}</a>{{/each}}
+    {{#if pagination.hasNext}}<a href="{{pagination.nextUrl}}" aria-label="Next page">Next →</a>{{/if}}
+    <span>Page {{pagination.page}} of {{pagination.totalPages}}</span>
+  </nav>
+  {{else}}<div class="empty-state"><span>▤</span><strong>No supplier activity in this period</strong><p>Try a wider date range.</p></div>{{/if}}
 </section>
 {{> appEnd}}
